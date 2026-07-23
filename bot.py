@@ -212,6 +212,14 @@ async def monitor(app):
     )
 
     while True:
+        chats = load_chats()
+        if len(chats) == 0:
+            logger.info(
+                f"Не состою ни в одном чате, сплю 5 минут..."
+            )
+            await asyncio.sleep(5 * 60)
+            continue
+
         await health_check(app)
         await users_check(app)
         await orders_check(app)
