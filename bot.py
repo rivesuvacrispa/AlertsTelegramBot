@@ -2,7 +2,10 @@ import os
 import json
 import asyncio
 import logging
+from http import HTTPMethod
+
 import httpx
+from telegram.request import HTTPXRequest
 
 from dotenv import load_dotenv
 
@@ -29,6 +32,7 @@ BASE_URL = os.getenv("BASE_URL")
 HEALTH_URL = os.getenv("HEALTH_URL")
 USERS_URL = os.getenv("USERS_URL")
 ORDERS_URL = os.getenv("ORDERS_URL")
+PROXY_URL = os.getenv("PROXY_URL")
 
 CHAT_FILE = "storage/chats.json"
 
@@ -262,6 +266,7 @@ def main():
     app = (
         ApplicationBuilder()
         .token(BOT_TOKEN)
+        .request(HTTPXRequest(proxy=PROXY_URL))
         .post_init(on_start)
         .build()
     )
