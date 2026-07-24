@@ -144,6 +144,10 @@ async def users_check(app):
 
             users = r.json()
 
+            logger.info(
+                f"Ответ API новых пользователей: {users}"
+            )
+
             if not users:
                 return
 
@@ -185,6 +189,10 @@ async def orders_check(app):
                 return
 
             orders = r.json()
+
+            logger.info(
+                f"Ответ API новых заказов: {orders}"
+            )
 
             if not orders:
                 return
