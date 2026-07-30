@@ -155,15 +155,17 @@ async def users_check(app):
             if not users:
                 return
 
-            ids = [
-                str(u)
+            lines = [
+                f"- #{u.get('id')} - {u.get('phone') or '—'} - {u.get('email') or '—'}"
                 for u in users
             ]
 
-            await broadcast(
-                app,
-                f"Найдено {len(users)} новых пользователей: [{', '.join(ids)}] для {BASE_URL}"
+            message = (
+                    f"Найдено {len(users)} новых пользователей для {BASE_URL}:\\n"
+                    + "\\n".join(lines)
             )
+
+            await broadcast(app, message)
 
 
         except Exception as e:
@@ -201,15 +203,21 @@ async def orders_check(app):
             if not orders:
                 return
 
-            ids = [
-                str(o)
+            lines = [
+                (
+                    f"- #{o.get('id')} - {o.get('user') or '—'} - "
+                    f"Сумма: {o.get('final_amount')}, "
+                    f"Всего товаров: {o.get('items_count')}"
+                )
                 for o in orders
             ]
 
-            await broadcast(
-                app,
-                f"Найдено {len(orders)} новых заказов: [{', '.join(ids)}] для {BASE_URL}"
+            message = (
+                    f"Найдено {len(orders)} новых заказов для {BASE_URL}:\\n"
+                    + "\\n".join(lines)
             )
+
+            await broadcast(app, message)
 
 
         except Exception as e:
