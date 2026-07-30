@@ -161,8 +161,8 @@ async def users_check(app):
             ]
 
             message = (
-                    f"Найдено {len(users)} новых пользователей для {BASE_URL}:\\n"
-                    + "\\n".join(lines)
+                    f"Найдено {len(users)} новых пользователей для {BASE_URL}:\n"
+                    + "\n".join(lines)
             )
 
             await broadcast(app, message)
@@ -213,8 +213,8 @@ async def orders_check(app):
             ]
 
             message = (
-                    f"Найдено {len(orders)} новых заказов для {BASE_URL}:\\n"
-                    + "\\n".join(lines)
+                    f"Найдено {len(orders)} новых заказов для {BASE_URL}:\n"
+                    + "\n".join(lines)
             )
 
             await broadcast(app, message)
